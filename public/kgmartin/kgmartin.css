@@ -1,0 +1,140 @@
+/* kgmartin section styles (v1, 2026-12-02)
+   Scope: the /kgmartin/ section of flooho.io only.
+   This is NOT part of the Flooho design system (app/globals.css).
+   Do not import Flooho tokens here and do not add these tokens there.
+   Every colour lives in :root below; no raw hex values anywhere else. */
+
+:root {
+  /* Color */
+  --km-ground: #0A0A0A;          /* page background */
+  --km-surface: #141313;         /* cards, carousel stage */
+  --km-surface-2: #1C1A19;       /* image placeholders, wells */
+  --km-oxblood: #7D1A1F;         /* the one fill color: Resume door, active tab, M in the mark */
+  --km-oxblood-light: #AC343C;   /* red marks/hover on black when contrast is needed (not used on the home page yet) */
+  --km-gold: #D6B262;            /* accent only: rules, arrows, labels, outlines, active borders */
+  --km-gold-line: rgba(214, 178, 98, 0.45);  /* outline of the Projects door, button borders */
+  --km-gold-hair: rgba(214, 178, 98, 0.25);  /* footer rule */
+  --km-gold-faint: rgba(214, 178, 98, 0.20); /* inactive tab border */
+  --km-ivory: #F2EEE6;           /* primary text */
+  --km-ivory-soft: #C9C4BA;      /* body copy, descriptions */
+  --km-stone: #A8A39A;           /* secondary text */
+  --km-stone-dim: #8C877E;       /* tertiary text, footer */
+  --km-on-oxblood-muted: #EFE2DC;  /* secondary text on oxblood */
+  --km-on-oxblood-label: #E8D3A0;  /* small labels on oxblood */
+
+  /* Type */
+  --km-font-display: 'Cinzel', serif;          /* weight 600; headings, names, nav labels, buttons */
+  --km-font-body: 'Inter', sans-serif;         /* 400/500/600; body copy */
+  --km-font-mono: 'IBM Plex Mono', monospace;  /* 400/500; numbers, tags, counters */
+
+  --km-text-name: 3rem;        /* h1 name */
+  --km-text-door: 3.25rem;     /* "Resume" in the Resume door */
+  --km-text-section: 2.25rem;  /* "Projects" */
+  --km-text-project: 1.75rem;  /* project title in the carousel */
+  --km-text-lede: 1.125rem;    /* headline under the name */
+  --km-text-body: 15px;
+  --km-text-label: 12px;       /* mono labels, letter-spacing 0.1–0.12em */
+  --km-text-nav: 14px;         /* Cinzel caps, letter-spacing 0.16em */
+
+  /* Layout */
+  --km-max: 1320px;
+  --km-gutter: 40px;
+  --km-gap: 24px;
+  --km-radius: 0;              /* square corners everywhere */
+  --km-target: 44px;           /* minimum touch target */
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; border-radius: var(--km-radius); }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--km-ground); color: var(--km-ivory); font-family: var(--km-font-body); overflow-wrap: break-word; }
+a { color: var(--km-ivory); }
+a:hover { color: var(--km-gold); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--km-gold); outline-offset: 3px; }
+.wrap { width: 100%; max-width: var(--km-max); margin: 0 auto; padding-left: var(--km-gutter); padding-right: var(--km-gutter); }
+
+/* Header */
+.site-header { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 28px; }
+.site-header .home { display: flex; align-items: center; min-height: var(--km-target); }
+.site-header .home img { width: 56px; height: auto; display: block; }
+.nav-link { display: inline-flex; align-items: center; min-height: var(--km-target); font-family: var(--km-font-display); font-weight: 600; font-size: var(--km-text-nav); letter-spacing: 0.16em; text-decoration: none; text-transform: uppercase; }
+
+/* Main */
+main { flex: 1 0 auto; padding-top: 32px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 48px; }
+
+/* Intro */
+.intro { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.intro h1 { margin: 0; font-family: var(--km-font-display); font-weight: 600; font-size: var(--km-text-name); letter-spacing: 0.06em; line-height: 1.1; }
+.rule { display: flex; align-items: center; gap: 12px; }
+.rule span { width: 64px; height: 1px; background: var(--km-gold); }
+.rule i { width: 6px; height: 6px; background: var(--km-oxblood); outline: 1px solid var(--km-gold); }
+.intro p { margin: 0; font-size: var(--km-text-lede); line-height: 1.6; color: var(--km-ivory-soft); max-width: 560px; }
+
+/* Doors */
+.doors { display: flex; flex-wrap: wrap; gap: var(--km-gap); align-items: stretch; }
+.door-num { font-family: var(--km-font-mono); font-size: var(--km-text-label); letter-spacing: 0.12em; }
+.door-title { font-family: var(--km-font-display); font-weight: 600; line-height: 1; }
+
+.door-resume { flex: 1 1 300px; min-width: 0; min-height: 360px; padding: 40px; background: var(--km-oxblood); color: var(--km-ivory); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.door-resume:hover { color: var(--km-ivory); }
+.door-resume:hover .arrow { transform: translateX(4px); }
+.door-resume .door-num { color: var(--km-on-oxblood-label); }
+.door-resume .door-body { display: flex; flex-direction: column; gap: 12px; }
+.door-resume .door-title { font-size: var(--km-text-door); }
+.door-resume .door-sub { font-size: 1rem; line-height: 1.5; color: var(--km-on-oxblood-muted); }
+.arrow { align-self: flex-end; font-size: 28px; color: var(--km-gold); transition: transform .15s ease; }
+
+.door-projects { flex: 3 1 640px; min-width: 0; padding: 32px; border: 1px solid var(--km-gold-line); display: flex; flex-direction: column; gap: 20px; }
+.proj-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.proj-head .left { display: flex; align-items: baseline; gap: 16px; }
+.proj-head .door-num { color: var(--km-gold); }
+.proj-head h2 { margin: 0; font-size: var(--km-text-section); }
+.controls { display: flex; align-items: center; gap: 12px; }
+.counter { font-family: var(--km-font-mono); font-size: 13px; color: var(--km-stone); }
+.ctrl { width: var(--km-target); height: var(--km-target); background: transparent; border: 1px solid var(--km-gold-line); color: var(--km-ivory); cursor: pointer; font-size: 18px; }
+.ctrl:hover { border-color: var(--km-gold); color: var(--km-gold); }
+
+.stage { display: flex; flex-wrap: wrap; background: var(--km-surface); text-decoration: none; color: var(--km-ivory); }
+.stage:hover { color: var(--km-ivory); }
+.stage[href]:hover .cta { text-decoration: underline; }
+.stage .shot { flex: 3 1 360px; min-width: 0; min-height: 18rem; background: var(--km-surface-2); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: var(--km-font-mono); font-size: 12px; color: var(--km-stone-dim); text-align: center; }
+.stage .meta { flex: 2 1 260px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.tags { font-family: var(--km-font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--km-gold); }
+.ptitle { font-family: var(--km-font-display); font-weight: 600; font-size: var(--km-text-project); line-height: 1.15; }
+.pdesc { font-size: var(--km-text-body); line-height: 1.6; color: var(--km-ivory-soft); }
+.cta { margin-top: auto; font-size: 14px; font-weight: 500; color: var(--km-gold); }
+.stage.is-placeholder { cursor: default; }
+
+.tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tab { min-height: 56px; padding: 10px 14px; background: var(--km-surface); border: 1px solid var(--km-gold-faint); color: var(--km-ivory); text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px; font: inherit; }
+.tab:hover { border-color: var(--km-gold-line); }
+.tab .n { font-family: var(--km-font-mono); font-size: 11px; color: var(--km-ivory-soft); }
+.tab .t { font-family: var(--km-font-display); font-weight: 600; font-size: 14px; }
+.tab[aria-selected="true"] { background: var(--km-oxblood); border-color: var(--km-gold); }
+.tab[aria-selected="true"] .n { color: var(--km-on-oxblood-label); }
+
+/* Placeholder pages */
+.placeholder { align-items: flex-start; gap: 16px; padding-top: 48px; }
+.placeholder h1 { margin: 0; font-family: var(--km-font-display); font-weight: 600; font-size: var(--km-text-name); letter-spacing: 0.04em; line-height: 1.1; }
+.placeholder p { margin: 0; font-size: var(--km-text-lede); line-height: 1.6; color: var(--km-ivory-soft); }
+.back-link { display: inline-flex; align-items: center; min-height: var(--km-target); color: var(--km-gold); font-weight: 500; text-decoration: none; }
+.back-link:hover { color: var(--km-gold); text-decoration: underline; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--km-gold-hair); padding-top: 24px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--km-stone-dim); }
+.site-footer .domain { font-family: var(--km-font-mono); font-size: 12px; }
+.site-footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+.site-footer a { display: inline-flex; align-items: center; min-height: var(--km-target); text-decoration: none; color: var(--km-stone-dim); }
+.site-footer a:hover { color: var(--km-gold); }
+
+@media (max-width: 640px) {
+  :root { --km-gutter: 20px; --km-text-name: 2.125rem; --km-text-door: 2.5rem; --km-text-section: 1.75rem; }
+  .door-resume { min-height: 220px; padding: 28px; }
+  .door-projects { padding: 20px; }
+  .stage .shot { min-height: 12rem; }
+  .site-footer { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow { transition: none; }
+  .door-resume:hover .arrow { transform: none; }
+}
